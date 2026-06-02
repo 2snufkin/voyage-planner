@@ -1,0 +1,19 @@
+{
+  "origin": "Paris",
+  "origin_rail": "Paris (intramuros)",
+  "origin_airports": ["CDG", "ORY", "BVA"],
+  "tourism_scope": "both",
+  "depart_date": "2026-08-15",
+  "return_date": "2026-08-22",
+  "trip_nights": 7,
+  "flexible_days": 2,
+  "total_budget": 1500,
+  "currency": "EUR",
+  "group_adults": 2,
+  "group_children": 0,
+  "lodging_style": "mid",
+  "region_filter": [],
+  "vibe_filter": ["city", "food"],
+  "max_transport_hours": null,
+  "budget_buffer_pct": 10
+}

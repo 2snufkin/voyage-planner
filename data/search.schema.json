@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vacation-finder search form",
+  "description": "The reusable input form. Primary constraint is total_budget. Copy search.example.json to search.local.json and edit per run.",
+  "type": "object",
+  "required": ["depart_date", "trip_nights", "total_budget"],
+  "additionalProperties": false,
+  "properties": {
+    "origin": {"type": "string", "default": "Paris", "description": "Origin city. Default Paris."},
+    "origin_rail": {"type": "string", "default": "Paris (intramuros)", "description": "Rail station label used on SNCF Connect / OUIGO."},
+    "origin_airports": {
+      "type": "array", "items": {"type": "string"},
+      "default": ["CDG", "ORY", "BVA"],
+      "description": "Airports to search for international flights."
+    },
+    "tourism_scope": {
+      "type": "string", "enum": ["domestic", "international", "both"], "default": "both",
+      "description": "domestic = France by train; international = abroad by flight; both = merged, ranked by value."
+    },
+    "depart_date": {"type": "string", "format": "date", "description": "ISO-8601 outbound date."},
+    "return_date": {"type": ["string", "null"], "format": "date", "default": null, "description": "ISO-8601 return date; if null, derived from trip_nights."},
+    "trip_nights": {"type": "integer", "minimum": 1, "maximum": 60},
+    "flexible_days": {"type": "integer", "minimum": 0, "maximum": 14, "default": 0, "description": "+/- days the pricing stage may shift to find cheaper fares."},
+    "total_budget": {"type": "number", "exclusiveMinimum": 0, "description": "PRIMARY CONSTRAINT: total trip budget for the whole group in `currency`."},
+    "currency": {"type": "string", "default": "EUR"},
+    "group_adults": {"type": "integer", "minimum": 1, "default": 2},
+    "group_children": {"type": "integer", "minimum": 0, "default": 0},
+    "lodging_style": {"type": "string", "enum": ["shoestring", "mid", "premium"], "default": "mid", "description": "Targets low/mid/high lodging tier when reading Booking.com."},
+    "region_filter": {"type": "array", "items": {"type": "string"}, "default": [], "description": "Optional: restrict international candidates to these regions (e.g. 'Western Europe')."},
+    "vibe_filter": {"type": "array", "items": {"type": "string"}, "default": [], "description": "Optional soft preference: beach, city, nature, culture, food, nightlife, romance, history, mountains, ski, islands, wine, art, family, adventure."},
+    "max_transport_hours": {"type": ["number", "null"], "default": null, "description": "Optional cap on one-way travel time from Paris."},
+    "budget_buffer_pct": {"type": "number", "minimum": 0, "maximum": 50, "default": 10, "description": "Reserve this % of the budget for food/activities/local transport before the gate passes a destination."}
+  }
+}

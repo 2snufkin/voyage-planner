@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vacation-finder destinations dataset",
+  "type": "object",
+  "required": ["schema_version", "reference_budget_eur", "probe_templates", "destinations"],
+  "properties": {
+    "schema_version": {"type": "integer"},
+    "reference_budget_eur": {"type": "number", "exclusiveMinimum": 0},
+    "baseline_note": {"type": "string"},
+    "probe_templates": {
+      "type": "object",
+      "required": ["train", "flight", "lodging"],
+      "properties": {
+        "train": {"type": "object", "additionalProperties": {"type": "string"}},
+        "flight": {"type": "object", "additionalProperties": {"type": "string"}},
+        "lodging": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
+    "destinations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "city", "country", "region", "transport_mode", "domestic",
+          "vibe", "est_transport_hours", "cost_index",
+          "lodging_low_eur", "lodging_mid_eur", "lodging_high_eur",
+          "booking_query", "best_months"
+        ],
+        "properties": {
+          "id": {"type": "string", "minLength": 2},
+          "city": {"type": "string"},
+          "country": {"type": "string"},
+          "region": {"type": "string"},
+          "transport_mode": {"type": "string", "enum": ["train", "flight"]},
+          "domestic": {"type": "boolean"},
+          "vibe": {"type": "array", "items": {"type": "string"}},
+          "est_transport_hours": {"type": "number", "minimum": 0},
+          "cost_index": {"type": "number", "minimum": 0, "maximum": 1.5},
+          "lodging_low_eur": {"type": "number", "minimum": 0},
+          "lodging_mid_eur": {"type": "number", "minimum": 0},
+          "lodging_high_eur": {"type": "number", "minimum": 0},
+          "booking_query": {"type": "string"},
+          "best_months": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 12}},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

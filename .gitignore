@@ -1,0 +1,16 @@
+# Playwright MCP runtime
+.browser-profile/
+screenshots/
+
+# Per-search runtime state + outputs (keep the dir, not the contents)
+searches/*
+!searches/.gitkeep
+
+# Local (non-shared) inputs / secrets
+*.local.json
+data/credentials.local.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
